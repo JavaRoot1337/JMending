@@ -1,0 +1,33 @@
+actionbar:
+  weak: "&7Починка ослаблена: &f%source% &7- &c%percent%% &7(%reason%)"
+  boost: "&7Усиленная починка: &f%source% &7- &a%percent%%"
+
+stats:
+  header: "&fТекущая починка по источникам:"
+  line: "&7- &f%source%&7: &e%percent%% &7(усталость: %count%)"
+  empty: "&7Все источники сейчас на &a100%&7."
+  last: "&7Последнее срабатывание: &f%source% &7- &e%percent%%"
+
+top:
+  header: "&fСамые выжженные источники:"
+  line: "&7- &f%source%&7: &c%percent%% &7(счётчик: %count%)"
+  empty: "&7Глобальной усталости пока нет."
+
+admin:
+  reset-player: "&aУсталость игрока &f%player% &aсброшена."
+  reset-all: "&aВся усталость сброшена."
+  give-catalyst: "&aВыдано &f%amount% &aядер починки игроку &f%player%&a."
+  receive-catalyst: "&aПолучено &f%amount% &aядер починки."
+  reloaded: "&aКонфиг JMending перезагружен."
+
+errors:
+  no-permission: "&cНедостаточно прав."
+  player-not-found: "&cИгрок не найден в сети."
+  only-players: "&cКоманда доступна только игроку."
+  usage: "&7Использование: &f/jmend [top|reset|give|reload]"
+
+reasons:
+  crowd: "ферма/толпа"
+  hotspot: "выжженный чанк"
+  fatigue: "усталость"
+  source: "слабый источник"
