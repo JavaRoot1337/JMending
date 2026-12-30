@@ -1,0 +1,172 @@
+storage:
+  # sqlite или mysql
+  type: "sqlite"
+  sqlite-file: "jmending.db"
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "jmending"
+    username: "root"
+    password: ""
+    params: "useSSL=false&characterEncoding=utf8"
+    pool-size: 6
+    max-lifetime-ms: 1800000
+
+# интервал автосохранения усталости в секундах
+autosave-seconds: 60
+
+worlds:
+  # пустой список - все миры
+  allowed: []
+  disabled: []
+
+mending:
+  # игнорировать креатив и наблюдателя при подсчёте ферм
+  ignore-creative: true
+  # true: сфера тратится целиком даже при слабой починке
+  # false: остаток опыта идёт в уровень игрока
+  consume-full-orb: false
+  # weighted или min при склейке сфер опыта
+  merge-strategy: "WEIGHTED"
+  # общие границы итогового множителя починки
+  min-multiplier: 0.05
+  max-multiplier: 1.50
+
+sources:
+  # множители по причине спавна моба
+  spawn-reasons:
+    NATURAL: 1.0
+    SPAWNER: 0.15
+    SPAWNER_EGG: 0.20
+    BREEDING: 0.25
+    SLIME_SPLIT: 0.40
+    BUILD_SNOWMAN: 0.10
+    BUILD_IRONGOLEM: 0.10
+    BUILD_WITHER: 1.0
+    INFECTION: 0.30
+    CURED: 0.30
+    CUSTOM: 0.35
+    TRIAL_SPAWNER: 1.35
+    RAID: 1.30
+    PATROL: 1.25
+    REINFORCEMENTS: 0.50
+
+  # множители по типу сферы опыта (не от убийства мобов)
+  orb-reasons:
+    FURNACE: 0.20
+    VILLAGER_TRADE: 0.20
+    FISHING: 0.45
+    BREED: 0.25
+    BLOCK_BREAK: 1.0
+    EXP_BOTTLE: 0.25
+    GRINDSTONE: 0.15
+    BOSS: 1.50
+    OTHER: 0.70
+
+  # точечные множители по типу моба
+  entities:
+    ENDERMAN: 0.65
+    ZOMBIFIED_PIGLIN: 0.55
+    GUARDIAN: 0.60
+    BLAZE: 0.70
+    WITHER_SKELETON: 1.0
+
+  boss-entities:
+    - ENDER_DRAGON
+    - WITHER
+    - WARDEN
+    - ELDER_GUARDIAN
+
+anti-farm:
+  # штраф за убийство моба в плотном скоплении
+  crowd:
+    enabled: true
+    radius: 8.0
+    threshold: 12
+    multiplier: 0.25
+
+  # тепловая карта чанка (ловит медленные воронки вроде фермы эндерменов)
+  chunk-heat:
+    enabled: true
+    free-kills: 18
+    hard-cap-kills: 90
+    min-multiplier: 0.20
+    decay-per-minute: 2.0
+
+fatigue:
+  # персональная усталость игрока по источнику
+  player:
+    enabled: true
+    default:
+      free-threshold: 30
+      hard-cap: 180
+      min-multiplier: 0.15
+      recovery-per-minute: 2.0
+      weight: 1.0
+    overrides:
+      ENTITY:ENDERMAN:
+        free-threshold: 25
+        hard-cap: 140
+        min-multiplier: 0.10
+        recovery-per-minute: 1.5
+        weight: 1.0
+      FURNACE:
+        free-threshold: 15
+        hard-cap: 80
+        min-multiplier: 0.10
+        recovery-per-minute: 1.0
+        weight: 1.0
+      VILLAGER_TRADE:
+        free-threshold: 15
+        hard-cap: 80
+        min-multiplier: 0.10
+        recovery-per-minute: 1.0
+        weight: 1.0
+
+  # общая усталость сервера по источнику
+  global:
+    enabled: true
+    default:
+      free-threshold: 120
+      hard-cap: 800
+      min-multiplier: 0.35
+      recovery-per-minute: 6.0
+      weight: 1.0
+    overrides:
+      ENTITY:ENDERMAN:
+        free-threshold: 80
+        hard-cap: 500
+        min-multiplier: 0.20
+        recovery-per-minute: 4.0
+        weight: 1.0
+
+anvil:
+  # убирает Too Expensive при ремонте материалом
+  prevent-too-expensive: true
+  max-material-repair-cost: 15
+  reset-penalty-on-material-repair: true
+  # стоимость и сила ремонта ядром починки
+  catalyst-repair-cost: 3
+  catalyst-repair-percent: 1.0
+
+catalyst:
+  enabled: true
+  material: "ECHO_SHARD"
+  name: "&#7CE7FFЯдро починки"
+  lore:
+    - "&7Объедините с вещью на наковальне"
+    - "&7Полная починка без штрафа опыта"
+  drops:
+    boss-chance: 1.0
+    raid-chance: 0.35
+    trial-loot-chance: 0.15
+
+villager-mending:
+  # keep, rare или remove
+  mode: "KEEP"
+  rare-emerald-cost: 48
+
+feedback:
+  actionbar-enabled: true
+  warn-below-multiplier: 0.65
+  throttle-ms: 4000
