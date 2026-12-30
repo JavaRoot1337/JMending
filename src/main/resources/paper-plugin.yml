@@ -1,0 +1,20 @@
+name: JMending
+version: '${version}'
+main: ru.javaroot.jmending.JMending
+loader: ru.javaroot.jmending.platform.LibraryLoader
+api-version: '26.2'
+folia-supported: true
+authors: [JavaRoot]
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  jmending.use:
+    default: true
+  jmending.admin:
+    default: op
+  jmending.bypass:
+    default: false
